@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Tech Dream Africa Careers</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="https://techdreamafrica.org/LOGO.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+
+<!-- ===================== LOGIN VIEW ===================== -->
+<div id="login-view" class="login-wrap">
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="https://techdreamafrica.org/LOGO.png" alt="Tech Dream Africa">
+      <div>
+        <strong>Tech Dream Africa</strong>
+        <span>Careers Admin</span>
+      </div>
+    </div>
+    <h1>Sign in</h1>
+    <p class="login-sub">Restricted to Tech Dream Africa recruiters and admins.</p>
+    <div class="form-alert" id="login-alert"></div>
+    <form id="login-form" class="apply-form">
+      <div class="form-field">
+        <label>Email</label>
+        <input type="email" name="email" required autocomplete="username">
+      </div>
+      <div class="form-field">
+        <label>Password</label>
+        <input type="password" name="password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn-ms btn-ms-red" id="login-btn" style="width:100%;justify-content:center;">
+        <i class="fas fa-right-to-bracket mr-2"></i>Sign In
+      </button>
+    </form>
+    <p class="login-footnote">Access is granted by an existing admin via the Supabase dashboard. Contact your team lead if you need an account.</p>
+  </div>
+</div>
+
+<!-- ===================== DASHBOARD VIEW ===================== -->
+<div id="dashboard-view" class="dash-wrap" style="display:none;">
+  <aside class="dash-sidebar">
+    <div class="dash-brand">
+      <img src="https://techdreamafrica.org/LOGO.png" alt="Tech Dream Africa">
+      <div><strong>Tech Dream Africa</strong><span>Careers Admin</span></div>
+    </div>
+    <nav class="dash-nav">
+      <button class="dash-nav-link active" data-tab="positions"><i class="fas fa-briefcase"></i> Positions</button>
+      <button class="dash-nav-link" data-tab="applications"><i class="fas fa-users"></i> Applications</button>
+      <button class="dash-nav-link" data-tab="departments"><i class="fas fa-diagram-project"></i> Departments</button>
+    </nav>
+    <div class="dash-sidebar-footer">
+      <a href="../index.html" target="_blank" class="btn-ms btn-ms-ghost btn-ms-sm" style="width:100%;margin-bottom:10px;"><i class="fas fa-arrow-up-right-from-square mr-1"></i> View Live Site</a>
+      <div class="dash-user" id="dash-user"></div>
+      <button class="btn-ms btn-ms-outline btn-ms-sm" id="logout-btn" style="width:100%;"><i class="fas fa-arrow-right-from-bracket mr-1"></i> Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <!-- ---------- Positions tab ---------- -->
+    <section class="dash-tab" id="tab-positions">
+      <div class="dash-header">
+        <div>
+          <h1>Positions</h1>
+          <p>Create, edit, publish and close job postings.</p>
+        </div>
+        <button class="btn-ms btn-ms-red" id="new-position-btn"><i class="fas fa-plus mr-2"></i>New Position</button>
+      </div>
+      <div class="dash-toolbar">
+        <input type="text" id="pos-search" placeholder="Search positions…">
+        <select id="pos-status-filter">
+          <option value="">All statuses</option>
+          <option value="open">Open</option>
+          <option value="draft">Draft</option>
+          <option value="closed">Closed</option>
+        </select>
+      </div>
+      <div class="dash-table-wrap">
+        <table class="dash-table" id="positions-table">
+          <thead>
+            <tr>
+              <th>Title</th><th>Department</th><th>Location</th><th>Status</th><th>Applicants</th><th>Posted</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="positions-tbody">
+            <tr><td colspan="7" class="dash-loading">Loading positions…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---------- Applications tab ---------- -->
+    <section class="dash-tab" id="tab-applications" style="display:none;">
+      <div class="dash-header">
+        <div>
+          <h1>Applications</h1>
+          <p>Review candidates and update their status.</p>
+        </div>
+      </div>
+      <div class="dash-toolbar">
+        <input type="text" id="app-search" placeholder="Search by name or email…">
+        <select id="app-position-filter"><option value="">All positions</option></select>
+        <select id="app-status-filter">
+          <option value="">All statuses</option>
+          <option value="new">New</option>
+          <option value="reviewing">Reviewing</option>
+          <option value="shortlisted">Shortlisted</option>
+          <option value="interview">Interview</option>
+          <option value="offer">Offer</option>
+          <option value="hired">Hired</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+      <div class="dash-table-wrap">
+        <table class="dash-table" id="applications-table">
+          <thead>
+            <tr><th>Candidate</th><th>Position</th><th>Applied</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="applications-tbody">
+            <tr><td colspan="5" class="dash-loading">Loading applications…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---------- Departments tab ---------- -->
+    <section class="dash-tab" id="tab-departments" style="display:none;">
+      <div class="dash-header">
+        <div>
+          <h1>Departments</h1>
+          <p>Manage the department list used when posting roles.</p>
+        </div>
+        <button class="btn-ms btn-ms-red" id="new-dept-btn"><i class="fas fa-plus mr-2"></i>New Department</button>
+      </div>
+      <div class="dash-table-wrap">
+        <table class="dash-table" id="departments-table">
+          <thead><tr><th>Name</th><th>Slug</th><th></th></tr></thead>
+          <tbody id="departments-tbody">
+            <tr><td colspan="3" class="dash-loading">Loading departments…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ===================== Position editor modal ===================== -->
+<div class="modal-overlay" id="position-modal">
+  <div class="modal-box modal-box-lg">
+    <div class="modal-box-header">
+      <h3 id="position-modal-title">New Position</h3>
+      <button class="modal-close" id="position-modal-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="form-alert" id="position-form-alert"></div>
+    <form id="position-form" class="apply-form modal-form">
+      <input type="hidden" name="id">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Job Title <span class="req">*</span></label>
+          <input type="text" name="title" required>
+        </div>
+        <div class="form-field">
+          <label>URL Slug <span class="req">*</span></label>
+          <input type="text" name="slug" required placeholder="auto-generated-from-title">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Department</label>
+          <select name="department_id" id="pf-department"></select>
+        </div>
+        <div class="form-field">
+          <label>Status</label>
+          <select name="status">
+            <option value="draft">Draft (hidden)</option>
+            <option value="open">Open (live)</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Location</label>
+          <input type="text" name="location" value="Accra, Ghana">
+        </div>
+        <div class="form-field">
+          <label>Work Mode</label>
+          <select name="work_mode">
+            <option>On-site</option><option>Hybrid</option><option>Remote</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Employment Type</label>
+          <select name="employment_type">
+            <option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Seniority</label>
+          <select name="seniority">
+            <option>Internship</option><option>Entry-level</option><option selected>Mid-level</option><option>Senior</option><option>Lead</option><option>Executive</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Short Summary (shown on listing cards) <span class="req">*</span></label>
+        <textarea name="summary" required style="min-height:70px;"></textarea>
+      </div>
+      <div class="form-field">
+        <label>Full Description <span class="req">*</span></label>
+        <textarea name="description" required style="min-height:120px;"></textarea>
+      </div>
+      <div class="form-field">
+        <label>Responsibilities <small style="font-weight:400;color:var(--tda-slate-light);">(one per line)</small></label>
+        <textarea name="responsibilities" style="min-height:90px;"></textarea>
+      </div>
+      <div class="form-field">
+        <label>Requirements <small style="font-weight:400;color:var(--tda-slate-light);">(one per line)</small></label>
+        <textarea name="requirements" style="min-height:90px;"></textarea>
+      </div>
+      <div class="form-field">
+        <label>Nice to Have <small style="font-weight:400;color:var(--tda-slate-light);">(one per line)</small></label>
+        <textarea name="nice_to_have" style="min-height:70px;"></textarea>
+      </div>
+      <div class="form-field">
+        <label>Benefits <small style="font-weight:400;color:var(--tda-slate-light);">(one per line)</small></label>
+        <textarea name="benefits" style="min-height:70px;"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Salary Min (GHS)</label>
+          <input type="text" name="salary_min" inputmode="numeric">
+        </div>
+        <div class="form-field">
+          <label>Salary Max (GHS)</label>
+          <input type="text" name="salary_max" inputmode="numeric">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field" style="display:flex;align-items:center;gap:10px;flex-direction:row;">
+          <input type="checkbox" name="salary_is_public" id="pf-salary-public" style="width:auto;">
+          <label for="pf-salary-public" style="margin:0;">Show salary publicly</label>
+        </div>
+        <div class="form-field" style="display:flex;align-items:center;gap:10px;flex-direction:row;">
+          <input type="checkbox" name="featured" id="pf-featured" style="width:auto;">
+          <label for="pf-featured" style="margin:0;">Mark as Featured</label>
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Application Deadline</label>
+        <input type="date" name="application_deadline">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ms btn-ms-outline" id="position-cancel-btn">Cancel</button>
+        <button type="submit" class="btn-ms btn-ms-red" id="position-save-btn"><i class="fas fa-check mr-2"></i>Save Position</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== Applicant detail modal ===================== -->
+<div class="modal-overlay" id="applicant-modal">
+  <div class="modal-box modal-box-lg" id="applicant-modal-content"></div>
+</div>
+
+<!-- ===================== Department modal ===================== -->
+<div class="modal-overlay" id="dept-modal">
+  <div class="modal-box">
+    <div class="modal-box-header">
+      <h3>New Department</h3>
+      <button class="modal-close" id="dept-modal-close"><i class="fas fa-times"></i></button>
+    </div>
+    <form id="dept-form" class="apply-form">
+      <div class="form-field">
+        <label>Department Name <span class="req">*</span></label>
+        <input type="text" name="name" required>
+      </div>
+      <button type="submit" class="btn-ms btn-ms-red" style="width:100%;justify-content:center;">Add Department</button>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-client.js"></script>
+<script src="../js/utils.js"></script>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

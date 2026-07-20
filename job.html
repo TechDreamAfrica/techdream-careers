@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">Job Details — Tech Dream Africa Careers</title>
+<meta name="description" content="View role details and apply to join Tech Dream Africa.">
+<link rel="icon" href="https://techdreamafrica.org/LOGO.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span><i class="fas fa-map-marker-alt"></i> Hiring across Winneba, Agona Swedru &amp; Accra — remote-friendly roles available</span>
+    <a href="https://techdreamafrica.org" target="_blank" rel="noopener">Visit main site <i class="fas fa-arrow-up-right-from-square" style="font-size:.7rem"></i></a>
+  </div>
+</div>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <img src="https://techdreamafrica.org/LOGO.png" alt="Tech Dream Africa">
+      <span>Tech Dream Africa<span class="brand-sub">Careers</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Open Roles</a>
+      <a href="index.html#culture">Life at TDA</a>
+      <a href="index.html#process">Hiring Process</a>
+      <a href="https://techdreamafrica.org" target="_blank" rel="noopener">Main Site</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#apply" class="btn-ms btn-ms-red"><span>Apply Now</span> <i class="fas fa-arrow-down"></i></a>
+      <button class="nav-toggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<div id="job-root">
+  <div class="job-detail-header">
+    <div class="container">
+      <div class="skeleton" style="height:20px;width:200px;margin-bottom:18px;"></div>
+      <div class="skeleton" style="height:44px;width:60%;margin-bottom:14px;"></div>
+      <div class="skeleton" style="height:20px;width:40%;"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img src="https://techdreamafrica.org/LOGO.png" alt="Tech Dream Africa">Tech Dream Africa</div>
+        <p style="font-size:.88rem;line-height:1.6;max-width:320px;">Building Ghana's next generation of digital solutions — from Winneba &amp; Agona Swedru to Accra and across West Africa.</p>
+      </div>
+      <div>
+        <h5>Careers</h5>
+        <ul>
+          <li><a href="index.html#roles">Open Roles</a></li>
+          <li><a href="index.html#culture">Life at TDA</a></li>
+          <li><a href="index.html#process">Hiring Process</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="https://techdreamafrica.org/about.html" target="_blank" rel="noopener">About Us</a></li>
+          <li><a href="https://techdreamafrica.org/services.html" target="_blank" rel="noopener">Services</a></li>
+          <li><a href="https://techdreamafrica.org/portfolio.html" target="_blank" rel="noopener">Portfolio</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li>Winneba • Agona Swedru • Accra, Ghana</li>
+          <li><a href="mailto:careers@techdreamafrica.org">careers@techdreamafrica.org</a></li>
+          <li><a href="tel:+233597458456">0597 458 456</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Tech Dream Africa. All rights reserved.</span>
+      <span><a href="https://techdreamafrica.org" target="_blank" rel="noopener">techdreamafrica.org</a> · <a href="admin/index.html">Admin</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="success-modal">
+  <div class="modal-box">
+    <div class="icon"><i class="fas fa-check"></i></div>
+    <h3>Application Submitted</h3>
+    <p>Thanks for applying to Tech Dream Africa. Our team reviews every application — if there's a fit, we'll reach out within 1–2 weeks.</p>
+    <a href="index.html" class="btn-ms btn-ms-red" style="width:100%;">Back to Open Roles</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./js/supabase-client.js"></script>
+<script src="./js/main.js"></script>
+<script src="./job-detail.js"></script>
+<script src="./js/utils.js"></script>
+</body>
+</html>
