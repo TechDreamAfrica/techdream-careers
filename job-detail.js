@@ -144,7 +144,7 @@ function renderPosition(pos) {
             <h3>Share This Role</h3>
             <div style="display:flex;gap:10px;">
               <button class="btn-ms btn-ms-ghost btn-ms-sm" id="copy-link-btn" style="flex:1;"><i class="fas fa-link mr-1"></i>Copy Link</button>
-              <a class="btn-ms btn-ms-ghost btn-ms-sm" style="flex:1;text-align:center;" href="mailto:?subject=${encodeURIComponent("Job Opportunity: " + pos.title + " at Tech Dream Africa")}&body=${encodeURIComponent(window.location.href)}"><i class="fas fa-envelope mr-1"></i>Email</a>
+              <a class="btn-ms btn-ms-ghost btn-ms-sm" style="flex:1;text-align:center;" href="mailto:info@techdreamafrica.org?subject=${encodeURIComponent("Job Opportunity: " + pos.title + " at Tech Dream Africa")}&body=${encodeURIComponent(window.location.href)}"><i class="fas fa-envelope mr-1"></i>Email</a>
             </div>
           </div>
         </aside>
@@ -252,7 +252,7 @@ function initApplyForm(pos) {
       selectedFile = null;
     } catch (err) {
       console.error(err);
-      showAlert("Something went wrong submitting your application. Please try again, or email careers@techdreamafrica.org directly.", "error");
+      showAlert("Something went wrong submitting your application. Please try again, or email info@techdreamafrica.org directly.", "error");
     } finally {
       submitBtn.disabled = false;
       submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Submit Application';
